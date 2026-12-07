@@ -1,79 +1,131 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#0b0b0c">
-  <meta name="description" content="DigiGold — a personal digital-gold portfolio tracker.">
-  <link rel="manifest" href="manifest.json">
-  <link rel="icon" href="assets/icons/icon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css">
-  <title>DigiGold</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#090909">
+<title>DigiGold Journal</title>
+<style>
+:root{--bg:#090909;--panel:#151515;--panel2:#202020;--line:#303030;--muted:#a4a4a4;--text:#f5f5f5;--gold:#e7c65c;--green:#20c77a;--red:#ff5d67}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+.app{max-width:760px;margin:auto;padding:20px 16px 42px}.top{display:flex;justify-content:space-between;align-items:center;margin:8px 0 20px}.brand{font-size:21px;font-weight:750;letter-spacing:.2px}.brand span{color:var(--gold)}.sub{color:var(--muted);font-size:12px}
+.card{background:linear-gradient(145deg,#1a1a1a,#111);border:1px solid var(--line);border-radius:20px;padding:18px;margin:13px 0;box-shadow:0 8px 24px #0005}
+.label{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.7px}.big{font-size:32px;font-weight:800;letter-spacing:-1px;margin:5px 0}.gold{color:var(--gold)}.muted{color:var(--muted)}.green{color:var(--green)!important}.red{color:var(--red)!important}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.stat{background:#ffffff08;border-radius:14px;padding:12px}.stat strong{display:block;font-size:19px;margin-top:4px}
+.progress{height:10px;border-radius:99px;background:#333;overflow:hidden;margin:12px 0 7px}.progress>div{height:100%;background:linear-gradient(90deg,#b89537,#f3dc83);width:0%;transition:width .25s}
+.row{display:flex;justify-content:space-between;gap:10px;align-items:center}.section-title{font-size:18px;font-weight:750;margin:22px 2px 10px}
+.tabs{display:flex;gap:8px;margin:15px 0}.tab{flex:1;padding:12px;border-radius:13px;background:#222;color:#bbb;border:1px solid #333;font-weight:700}.tab.active{background:#f1f1f1;color:#111}
+label{display:block;font-size:12px;color:#bdbdbd;margin:12px 0 6px}input{width:100%;background:#0c0c0c;color:#fff;border:1px solid #393939;border-radius:12px;padding:13px;font:inherit;outline:none}input:focus{border-color:var(--gold)}input[readonly]{color:#bdbdbd}
+.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}.btn{border:0;border-radius:13px;padding:14px 16px;font:700 15px system-ui;cursor:pointer}.primary{background:#f2f2f2;color:#111;width:100%;margin-top:16px}.secondary{background:#242424;color:#eee;border:1px solid #3a3a3a}.danger{background:#35191b;color:#ff9da3}.smallbtn{padding:8px 10px;font-size:12px;border-radius:9px}
+.note{font-size:12px;color:var(--muted);margin-top:10px}.entry{padding:14px 0;border-bottom:1px solid #303030}.entry:last-child{border:0}.entry-title{font-weight:750}.entry-meta{font-size:12px;color:var(--muted);margin-top:3px}.pill{font-size:11px;border:1px solid #444;border-radius:99px;padding:3px 8px;color:#ccc}
+.hidden{display:none!important}.empty{text-align:center;padding:24px 8px;color:var(--muted)}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.actions input{display:none}.footer{font-size:11px;color:#888;text-align:center;margin:22px 8px}.snapshot{font-size:13px;color:#ccc;margin-top:7px}
+@media(max-width:420px){.big{font-size:28px}.app{padding:16px 13px 34px}.card{padding:15px}.formgrid{grid-template-columns:1fr 1fr}}
+</style>
 </head>
 <body>
-  <div class="app-shell">
-    <header class="topbar">
-      <a class="brand" href="#home" aria-label="DigiGold home">
-        <span class="brand-mark">D</span>
-        <span class="brand-name">Digi<span>Gold</span></span>
-      </a>
-      <span class="version">PERSONAL · v0.1</span>
-    </header>
+<div class="app">
+  <div class="top"><div><div class="brand">Digi<span>Gold</span> Journal</div><div class="sub">Your personal gold transaction notebook</div></div><div class="pill">LOCAL ONLY</div></div>
 
-    <main id="home">
-      <section class="welcome">
-        <p class="eyebrow">YOUR GOLD, IN ONE PLACE</p>
-        <h1>Track your gold.<br><span>Know your numbers.</span></h1>
-        <p class="intro">A simple place to keep your digital-gold investments organised across providers.</p>
-      </section>
-
-      <section class="setup-card" aria-labelledby="providers-title">
-        <div class="section-heading">
-          <div>
-            <p class="eyebrow">GET STARTED</p>
-            <h2 id="providers-title">Where do you invest?</h2>
-          </div>
-          <span class="step">01 / 02</span>
-        </div>
-        <p class="muted">Choose all the providers you use. You can change this later.</p>
-        <div class="provider-list" id="provider-list">
-          <label class="provider-option">
-            <input type="checkbox" value="FamApp">
-            <span class="provider-icon fam">F</span>
-            <span class="provider-copy"><strong>FamApp</strong><small>Digital Gold</small></span>
-            <span class="checkmark" aria-hidden="true">✓</span>
-          </label>
-          <label class="provider-option">
-            <input type="checkbox" value="Google Pay">
-            <span class="provider-icon gpay">G</span>
-            <span class="provider-copy"><strong>Google Pay</strong><small>Gold investments</small></span>
-            <span class="checkmark" aria-hidden="true">✓</span>
-          </label>
-          <label class="provider-option">
-            <input type="checkbox" value="PhonePe">
-            <span class="provider-icon phonepe">P</span>
-            <span class="provider-copy"><strong>PhonePe</strong><small>Gold investments</small></span>
-            <span class="checkmark" aria-hidden="true">✓</span>
-          </label>
-          <label class="provider-option">
-            <input type="checkbox" value="Paytm">
-            <span class="provider-icon paytm">₹</span>
-            <span class="provider-copy"><strong>Paytm</strong><small>Gold investments</small></span>
-            <span class="checkmark" aria-hidden="true">✓</span>
-          </label>
-        </div>
-        <button class="primary-button" id="save-providers" type="button">Save my providers <span>→</span></button>
-        <p class="privacy-note"><span class="lock">▣</span> Your selections are stored on this device only in this prototype.</p>
-        <p class="status" id="save-status" role="status" aria-live="polite"></p>
-      </section>
-
-      <section class="notice-card">
-        <span class="notice-icon">i</span>
-        <div><strong>Manual tracking for now</strong><p>DigiGold does not connect to provider accounts in this version. Never enter provider passwords or OTPs here. Values and prices will be clearly labelled as estimates when we add tracking.</p></div>
-      </section>
-    </main>
-    <footer><span>Made for your gold journey.</span><span>© DigiGold</span></footer>
+  <div class="card">
+    <div class="label">Total amount invested</div><div class="big gold" id="invested">₹0.00</div>
+    <div class="grid">
+      <div class="stat"><div class="label">Gold held</div><strong id="held">0.000 mg</strong></div>
+      <div class="stat"><div class="label">Transactions</div><strong id="count">0</strong></div>
+      <div class="stat"><div class="label">Estimated sell value</div><strong id="value">—</strong></div>
+      <div class="stat"><div class="label">Estimated P/L</div><strong id="pl">—</strong></div>
+    </div>
+    <div class="section-title" style="font-size:15px;margin-top:20px">₹1,000 investment goal</div>
+    <div class="progress"><div id="bar"></div></div>
+    <div class="row"><span class="sub" id="progressText">₹0 / ₹1,000</span><span class="sub" id="remaining">₹1,000 to go</span></div>
   </div>
-  <script src="app.js"></script>
+
+  <div class="card">
+    <div class="row"><div><div class="label">Current sell price</div><div class="sub">Enter the latest FamPay sell quote</div></div><span class="pill">Optional</span></div>
+    <label for="currentSell">Sell price (₹ per mg)</label><input id="currentSell" type="number" min="0" step="0.01" placeholder="e.g. 12.93">
+    <div class="note">Used only for the estimated value above. It does not change your saved purchase snapshots.</div>
+  </div>
+
+  <div class="section-title">Add transaction</div>
+  <div class="tabs"><button class="tab active" id="buyTab" type="button">＋ Buy record</button><button class="tab" id="sellTab" type="button">− Sell record</button></div>
+
+  <section class="card" id="buyForm">
+    <div class="label">New gold purchase</div>
+    <label for="buyDate">Purchase date (auto-filled)</label><input id="buyDate" type="date">
+    <div class="formgrid">
+      <div><label for="spent">Amount spent (₹)</label><input id="spent" type="number" min="10" step="0.01" placeholder="Minimum ₹10"></div>
+      <div><label for="goldMg">Gold received (mg)</label><input id="goldMg" type="number" min="0.000001" step="0.000001" placeholder="e.g. 0.7"></div>
+      <div><label for="buyPrice">Buy price (₹/mg)</label><input id="buyPrice" type="number" min="0.01" step="0.01" placeholder="e.g. 13.40"></div>
+      <div><label for="sellPriceAtBuy">Sell price then (₹/mg)</label><input id="sellPriceAtBuy" type="number" min="0.01" step="0.01" placeholder="e.g. 12.93"></div>
+    </div>
+    <div class="stat" style="margin-top:14px"><div class="label">Immediate P/L snapshot</div><strong id="instantPL">Enter all four values</strong><div class="snapshot" id="instantValue">The saved snapshot uses your entered gold quantity × sell price, compared with amount spent.</div></div>
+    <button class="btn primary" id="saveBuy" type="button">Save purchase record</button>
+    <div class="note">The date is filled automatically. You can change it if you are entering an older purchase. All four purchase values are saved with that date.</div>
+  </section>
+
+  <section class="card hidden" id="sellForm">
+    <div class="label">Record a gold sale</div>
+    <label for="sellDate">Sale date (auto-filled)</label><input id="sellDate" type="date">
+    <div class="formgrid">
+      <div><label for="soldMg">Gold sold (mg)</label><input id="soldMg" type="number" min="0.000001" step="0.000001" placeholder="e.g. 0.5"></div>
+      <div><label for="sellPrice">Sell price (₹/mg)</label><input id="sellPrice" type="number" min="0.01" step="0.01" placeholder="e.g. 13.10"></div>
+    </div>
+    <div class="stat" style="margin-top:14px"><div class="label">Estimated sale proceeds</div><strong id="salePreview">Enter quantity and sell price</strong></div>
+    <button class="btn primary" id="saveSell" type="button">Save sale record</button>
+    <div class="note">This records the sale you actually made. It reduces your gold held and adds proceeds to your history.</div>
+  </section>
+
+  <div class="section-title row"><span>Transaction history</span><span class="pill" id="historyCount">0 records</span></div>
+  <div class="card" id="history"><div class="empty">No transactions yet.<br>Your first purchase record will appear here.</div></div>
+
+  <div class="card">
+    <div class="label">Your data & backup</div>
+    <div class="note">Records are saved in this browser on this device. Export a backup regularly, especially before clearing browser data or changing phones.</div>
+    <div class="actions">
+      <button class="btn secondary" id="exportBtn" type="button">Export backup</button>
+      <button class="btn secondary" id="importBtn" type="button">Import backup</button>
+      <input id="importFile" type="file" accept="application/json,.json">
+      <button class="btn danger smallbtn" id="clearBtn" type="button">Clear all data</button>
+    </div>
+  </div>
+  <div class="footer">Recordkeeping tool only — not a bank FD or a gold-price guarantee. Gold prices can rise or fall. Actual sale value may differ from estimates. Involve a parent/guardian for any real transaction and follow the platform's age and account terms.</div>
+</div>
+<script>
+(()=>{
+const KEY='digigold_journal_v1';
+let data={transactions:[],currentSell:''};
+const $=id=>document.getElementById(id);
+const money=n=>'₹'+Number(n||0).toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2});
+const num=id=>Number($(id).value);
+const today=()=>{const d=new Date();return new Date(d.getTime()-d.getTimezoneOffset()*60000).toISOString().slice(0,10)};
+const safe=(v)=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function load(){try{const raw=localStorage.getItem(KEY);if(raw){const x=JSON.parse(raw);if(Array.isArray(x.transactions))data=x}}catch(e){alert('Could not read saved data in this browser. Export backups regularly.')} $('currentSell').value=data.currentSell||'';render()}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(data))}catch(e){alert('Device storage is unavailable or full. Export a backup and try another browser.')}} 
+function totals(){let invested=0,mg=0,proceeds=0,soldCost=0;for(const t of data.transactions){if(t.type==='buy'){invested+=t.spent;mg+=t.mg}else{mg-=t.mg;proceeds+=t.proceeds;soldCost+=t.costBasis||0}}return {invested,mg:Math.max(0,mg),proceeds,soldCost}}
+function render(){const t=totals(),p=Number(data.currentSell||0),v=t.mg*p,pl=p>0?v+t.proceeds-t.invested:0;
+$('invested').textContent=money(t.invested);$('held').textContent=t.mg.toFixed(6)+' mg';$('count').textContent=data.transactions.length;
+$('value').textContent=p>0?money(v):'Add sell price';$('pl').textContent=p>0?((pl>=0?'+':'−')+money(Math.abs(pl))+' ('+(t.invested?((pl/t.invested)*100).toFixed(2):'0.00')+'%)'):'—';
+$('pl').className= p>0?(pl>=0?'green':'red'):'';
+const pct=Math.min(100,t.invested/1000*100);$('bar').style.width=pct+'%';$('progressText').textContent=money(t.invested)+' / ₹1,000';$('remaining').textContent=t.invested>=1000?'Goal reached!':money(1000-t.invested)+' to go';
+$('historyCount').textContent=data.transactions.length+' records';
+const list=[...data.transactions].sort((a,b)=>(b.date||'').localeCompare(a.date||'')||(b.created||0)-(a.created||0));
+$('history').innerHTML=list.length?list.map(x=>{const buy=x.type==='buy';const pl=x.snapshotPL||0;return `<div class="entry"><div class="row"><div><div class="entry-title">${buy?'Gold purchase':'Gold sale'} <span class="pill">${buy?'BUY':'SELL'}</span></div><div class="entry-meta">${safe(x.date)} · ${buy?x.mg.toFixed(6)+' mg':'Sold '+x.mg.toFixed(6)+' mg'}</div></div><div style="text-align:right"><div class="entry-title">${money(buy?x.spent:x.proceeds)}</div>${buy?`<div class="${pl>=0?'green':'red'}" style="font-size:13px;font-weight:750">${pl>=0?'+':'−'}${money(Math.abs(pl))} (${x.snapshotPct.toFixed(2)}%)</div>`:`<div class="entry-meta">Received</div>`}</div></div><div class="entry-meta">${buy?`Buy ₹${x.buyPrice.toFixed(2)}/mg · Sell ₹${x.sellPrice.toFixed(2)}/mg at purchase · P/L snapshot`:`Sell ₹${x.sellPrice.toFixed(2)}/mg`}</div><div class="actions"><button class="btn secondary smallbtn" data-delete="${x.id}" type="button">Delete record</button></div></div>`}).join(''):'<div class="empty">No transactions yet.<br>Your first purchase record will appear here.</div>';
+}
+function previewBuy(){const a=num('spent'),g=num('goldMg'),s=num('sellPriceAtBuy');if(a>0&&g>0&&s>0){const v=g*s,pl=v-a,pct=pl/a*100;$('instantPL').textContent=(pl>=0?'+':'−')+money(Math.abs(pl))+' ('+(pl>=0?'+':'')+pct.toFixed(2)+'%)';$('instantPL').className=pl>=0?'green':'red';$('instantValue').textContent='Sell value at purchase: '+money(v)+' · Compared with '+money(a)+' spent.'}else{$('instantPL').textContent='Enter all four values';$('instantPL').className='';$('instantValue').textContent='The saved snapshot uses your entered gold quantity × sell price, compared with amount spent.'}}
+function previewSell(){const g=num('soldMg'),p=num('sellPrice');$('salePreview').textContent=g>0&&p>0?money(g*p):'Enter quantity and sell price'}
+['spent','goldMg','buyPrice','sellPriceAtBuy'].forEach(id=>$(id).addEventListener('input',previewBuy));['soldMg','sellPrice'].forEach(id=>$(id).addEventListener('input',previewSell));
+$('currentSell').addEventListener('input',()=>{data.currentSell=$('currentSell').value;save();render()});
+$('buyDate').value=today();$('sellDate').value=today();
+$('buyTab').onclick=()=>{$('buyTab').classList.add('active');$('sellTab').classList.remove('active');$('buyForm').classList.remove('hidden');$('sellForm').classList.add('hidden')};
+$('sellTab').onclick=()=>{$('sellTab').classList.add('active');$('buyTab').classList.remove('active');$('sellForm').classList.remove('hidden');$('buyForm').classList.add('hidden')};
+$('saveBuy').onclick=()=>{const spent=num('spent'),mg=num('goldMg'),bp=num('buyPrice'),sp=num('sellPriceAtBuy'),date=$('buyDate').value;if(!date||!Number.isFinite(spent)||spent<10){alert('Minimum purchase record is ₹10.');return}if(mg<=0||bp<=0||sp<=0){alert('Enter valid gold received, buy price and sell price.');return}const value=mg*sp,pl=value-spent;data.transactions.push({id:crypto.randomUUID?crypto.randomUUID():String(Date.now()),type:'buy',date,spent,mg,buyPrice:bp,sellPrice:sp,snapshotValue:value,snapshotPL:pl,snapshotPct:pl/spent*100,created:Date.now()});save();render();['spent','goldMg','buyPrice','sellPriceAtBuy'].forEach(id=>$(id).value='');$('buyDate').value=today();previewBuy();alert('Purchase saved with date and P/L snapshot.');};
+$('saveSell').onclick=()=>{const mg=num('soldMg'),sp=num('sellPrice'),date=$('sellDate').value,t=totals();if(!date||mg<=0||sp<=0){alert('Enter a valid sale date, gold quantity and sell price.');return}if(mg>t.mg+1e-9){alert('You cannot record selling more gold than your recorded holdings ('+t.mg.toFixed(6)+' mg).');return}const proceeds=mg*sp,costBasis=t.invested*(mg/(t.mg||1));data.transactions.push({id:crypto.randomUUID?crypto.randomUUID():String(Date.now()),type:'sell',date,mg,sellPrice:sp,proceeds,costBasis,created:Date.now()});save();render();$('soldMg').value='';$('sellPrice').value='';$('sellDate').value=today();previewSell();alert('Sale record saved.');};
+$('history').addEventListener('click',e=>{const b=e.target.closest('[data-delete]');if(b&&confirm('Delete this transaction record?')){data.transactions=data.transactions.filter(x=>x.id!==b.dataset.delete);save();render()}});
+$('exportBtn').onclick=()=>{const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='digigold-backup-'+today()+'.json';a.click();URL.revokeObjectURL(url)};
+$('importBtn').onclick=()=>$('importFile').click();
+$('importFile').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const x=JSON.parse(await f.text());if(!x||!Array.isArray(x.transactions))throw Error();if(!confirm('Import backup and replace the current tracker data? Export your current data first if needed.'))return;data={transactions:x.transactions,currentSell:x.currentSell||''};save();load();alert('Backup imported.')}catch(err){alert('That backup file is not valid.')}e.target.value=''};
+$('clearBtn').onclick=()=>{if(confirm('Permanently clear all saved records from this browser? Export a backup first if you may need them.')){data={transactions:[],currentSell:''};save();load()}};
+load();
+})();
+</script>
 </body>
-</html>
+                                              </html>
