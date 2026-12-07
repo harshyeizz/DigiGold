@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b0b0c">
+  <meta name="description" content="DigiGold — a personal digital-gold portfolio tracker.">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="assets/icons/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <title>DigiGold</title>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#home" aria-label="DigiGold home">
+        <span class="brand-mark">D</span>
+        <span class="brand-name">Digi<span>Gold</span></span>
+      </a>
+      <span class="version">PERSONAL · v0.1</span>
+    </header>
+
+    <main id="home">
+      <section class="welcome">
+        <p class="eyebrow">YOUR GOLD, IN ONE PLACE</p>
+        <h1>Track your gold.<br><span>Know your numbers.</span></h1>
+        <p class="intro">A simple place to keep your digital-gold investments organised across providers.</p>
+      </section>
+
+      <section class="setup-card" aria-labelledby="providers-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">GET STARTED</p>
+            <h2 id="providers-title">Where do you invest?</h2>
+          </div>
+          <span class="step">01 / 02</span>
+        </div>
+        <p class="muted">Choose all the providers you use. You can change this later.</p>
+        <div class="provider-list" id="provider-list">
+          <label class="provider-option">
+            <input type="checkbox" value="FamApp">
+            <span class="provider-icon fam">F</span>
+            <span class="provider-copy"><strong>FamApp</strong><small>Digital Gold</small></span>
+            <span class="checkmark" aria-hidden="true">✓</span>
+          </label>
+          <label class="provider-option">
+            <input type="checkbox" value="Google Pay">
+            <span class="provider-icon gpay">G</span>
+            <span class="provider-copy"><strong>Google Pay</strong><small>Gold investments</small></span>
+            <span class="checkmark" aria-hidden="true">✓</span>
+          </label>
+          <label class="provider-option">
+            <input type="checkbox" value="PhonePe">
+            <span class="provider-icon phonepe">P</span>
+            <span class="provider-copy"><strong>PhonePe</strong><small>Gold investments</small></span>
+            <span class="checkmark" aria-hidden="true">✓</span>
+          </label>
+          <label class="provider-option">
+            <input type="checkbox" value="Paytm">
+            <span class="provider-icon paytm">₹</span>
+            <span class="provider-copy"><strong>Paytm</strong><small>Gold investments</small></span>
+            <span class="checkmark" aria-hidden="true">✓</span>
+          </label>
+        </div>
+        <button class="primary-button" id="save-providers" type="button">Save my providers <span>→</span></button>
+        <p class="privacy-note"><span class="lock">▣</span> Your selections are stored on this device only in this prototype.</p>
+        <p class="status" id="save-status" role="status" aria-live="polite"></p>
+      </section>
+
+      <section class="notice-card">
+        <span class="notice-icon">i</span>
+        <div><strong>Manual tracking for now</strong><p>DigiGold does not connect to provider accounts in this version. Never enter provider passwords or OTPs here. Values and prices will be clearly labelled as estimates when we add tracking.</p></div>
+      </section>
+    </main>
+    <footer><span>Made for your gold journey.</span><span>© DigiGold</span></footer>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
